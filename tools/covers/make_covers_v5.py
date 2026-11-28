@@ -36,22 +36,25 @@ def head_top(img):
     rows=(np.abs(a[:,380:700]-wall).sum(2)>60).mean(1)
     return next(y for y in range(150,1900) if rows[y]>0.08)
 BRIGHT_GOLD=(236,194,92)
-def series_block(c,v,head_top,ssz=112,tsz=72,stroke=3):
+def series_block(c,v,head_top,ssz=160,tsz=102,stroke=4,embolden=2):
     """One row: big symbol left, YOUR X right. Bright gold, thin crisp navy outline, no blur.
     Same size on every cover; sits above the head, may overlap the top of the head on close-ups."""
-    d=ImageDraw.Draw(c); tf=F(CRB,tsz); t=v['title']; gap=22
-    sp=int(tsz*0.06); tw=sum(d.textlength(ch,font=tf) for ch in t)+sp*(len(t)-1)
+    d=ImageDraw.Draw(c); tf=F(CRB,tsz); t=v['title']; gap=18
+    sp=int(tsz*0.02); tw=sum(d.textlength(ch,font=tf) for ch in t)+sp*(len(t)-1)
     rowh=ssz; top=max(262, head_top-rowh-30); cy=top+rowh/2
     total=ssz+gap+tw; x=540-total/2
+    print('  series row width',int(total))
     if v['sym']=='PLUTO':
         draw_pluto(d,x+ssz/2,top,ssz*0.75,NAVY); draw_pluto(d,x+ssz/2,top,ssz*0.75,BRIGHT_GOLD)
     else:
         f=F(DJ,ssz); bb=d.textbbox((0,0),v['sym'],font=f,stroke_width=stroke)
-        d.text((x+ssz/2-(bb[0]+bb[2])/2, cy-(bb[1]+bb[3])/2), v['sym'], font=f, fill=BRIGHT_GOLD, stroke_width=stroke, stroke_fill=NAVY)
-    x+=ssz+gap; tb=d.textbbox((0,0),'YOUR',font=tf)
-    for ch in t:
-        d.text((x, cy-(tb[1]+tb[3])/2), ch, font=tf, fill=BRIGHT_GOLD, stroke_width=stroke, stroke_fill=NAVY)
-        x+=d.textlength(ch,font=tf)+sp
+        p=(x+ssz/2-(bb[0]+bb[2])/2, cy-(bb[1]+bb[3])/2)
+        d.text(p, v['sym'], font=f, fill=NAVY, stroke_width=stroke+embolden, stroke_fill=NAVY)
+        d.text(p, v['sym'], font=f, fill=BRIGHT_GOLD, stroke_width=embolden, stroke_fill=BRIGHT_GOLD)
+    x+=ssz+gap; tb=d.textbbox((0,0),'YOUR',font=tf); ty=cy-(tb[1]+tb[3])/2; xs=[]
+    for ch in t: xs.append(x); x+=d.textlength(ch,font=tf)+sp
+    for col,sw in ((NAVY,stroke+embolden),(BRIGHT_GOLD,embolden)):   # all outline first, then all gold
+        for ch,xx in zip(t,xs): d.text((xx,ty),ch,font=tf,fill=col,stroke_width=sw,stroke_fill=col)
 def cover(v,out):
     fr=Image.open(v['frame']).convert('RGB'); W,H=fr.size
     cw=W; ch=int(cw*16/9)
