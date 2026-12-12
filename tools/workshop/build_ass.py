@@ -3,7 +3,7 @@ import json, sys, re
 name=sys.argv[1]
 d=json.load(open(f"/home/claude/work/{name}_fix.json"))
 t0,t1=d["trim"]
-MAX=40
+MAX=32
 WEAK={"על","של","את","עם","אל","כי","גם","או","זה","זו","אם","לא","הם","הן","היא","הוא","אני","מה","כל","בין","לבין","אבל","וגם","ואת","אז","רק","איך","שבו","יש"}
 def split_line(text):
     words=text.split()
@@ -60,7 +60,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: He,Heebo Medium,44,&H00FFFFFF,&H00FFFFFF,&H00141008,&H80000000,0,0,0,0,100,100,0,0,1,2.6,1.2,2,80,80,38,177
+Style: He,Heebo Medium,58,&H00FFFFFF,&H00FFFFFF,&H00141008,&H80000000,0,0,0,0,100,100,0,0,1,3.2,1.4,2,60,60,34,177
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
